@@ -1,0 +1,340 @@
+/* Shadowdark — Ficha de Personagem Styles */
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --ink: #e6e8ee;
+  --muted: #9aa3b2;
+  --accent: #6ee7b7;
+  --line: #232734;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.4 system-ui,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    'Apple Color Emoji',
+    'Segoe UI Emoji';
+}
+.container {
+  max-width: 1300px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+h1 {
+  font-size: 28px;
+  margin: 0 0 16px;
+}
+h2 {
+  font-size: 18px;
+  margin: 24px 0 8px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid.cols-2 {
+  grid-template-columns: 66.67% 33.33%;
+}
+.grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid.cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 10px 0 6px;
+}
+input[type='text'],
+input[type='number'],
+select,
+textarea {
+  width: 100%;
+  background: #0c0f14;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 10px 12px;
+  border-radius: 12px;
+  outline: none;
+}
+input[readonly] {
+  opacity: 0.9;
+}
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.row > * {
+  flex: 1;
+}
+.stat {
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  gap: 8px;
+  align-items: end;
+}
+.stat .mod {
+  font-weight: 700;
+  text-align: center;
+  padding: 8px;
+  border-radius: 12px;
+  background: #0b0e13;
+  border: 1px solid var(--line);
+}
+.kpi {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.kpi .box {
+  background: #0b0e13;
+  border: 1px solid var(--line);
+  padding: 10px;
+  border-radius: 12px;
+  text-align: center;
+}
+.box b {
+  display: block;
+  font-size: 20px;
+  margin-top: 4px;
+}
+.bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #0b0e13;
+  color: var(--ink);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+button.primary {
+  background: linear-gradient(135deg, #1f8a70, #2d6a4f);
+  border-color: transparent;
+}
+.btn-quick {
+  width: 190px;
+  flex: none !important;
+}
+
+.btn-roll {
+  width: 228px;
+}
+button.ghost {
+  background: transparent;
+}
+
+.btn-pdf {
+  width: 130px;
+}
+
+.btn-save {
+  width: 130px;
+}
+
+.muted {
+  color: var(--muted);
+}
+.tag {
+  background: #10141c;
+  border: 1px dashed var(--line);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  display: inline-block;
+}
+#lang-select {
+  width: auto;
+  margin-left: 12px;
+}
+
+#card-history {
+  max-height: 551px;
+}
+
+#card-adventure {
+  margin-top: 0; /* Remove margem superior */
+}
+
+/* Opcional: ajuste para garantir que o conteúdo do card de aventura não fique muito grande */
+#card-adventure textarea {
+  min-height: 150px;
+  max-height: 300px;
+}
+
+.bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hr {
+  height: 1px;
+  background: var(--line);
+  margin: 16px 0;
+}
+.right {
+  margin-left: auto;
+}
+.danger {
+  border-color: #3a1012;
+  background: #140c0d;
+  color: #ffb4b4;
+}
+.good {
+  border-color: #0e3a2b;
+  background: #0b1411;
+  color: #b7f4d2;
+}
+.title {
+  width: 485px;
+  height: 39px;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 28px;
+  line-height: 39px;
+}
+/* Ajustes de layout e do rótulo de idioma */
+#lang-label {
+  font-size: 13px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  #title {
+    white-space: nowrap;
+  }
+  #lang-label {
+    font-size: 12px;
+  }
+}
+
+/* Layout principal: 2/3 esquerda, 1/3 direita */
+#layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* esquerda ocupa 2/3, direita 1/3 */
+  gap: 16px;
+  align-items: start; /* evita buracos entre colunas */
+}
+
+/* Cada coluna empilha seus cards */
+#col-left-grid,
+#col-right-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Responsivo: 1 coluna em telas menores */
+@media (max-width: 920px) {
+  #layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Altura estável do card de Histórico para PT/EN */
+#card-history {
+  min-height: 578.359px;
+}
+
+/* Evita variação de largura do botão ao trocar idioma */
+#btn-bg-roll {
+  width: 100%;
+}
+
+@media (max-width: 920px) {
+  .grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+  .kpi {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* Print-friendly */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .card {
+    background: #fff;
+    border-color: #ccc;
+    box-shadow: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  a[href]:after {
+    content: '';
+  }
+}
+
+/* Estilização do input file */
+input[type='file'] {
+  display: none;
+}
+
+/* Estilo do label que simula o botão */
+#file-label {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #0b0e13;
+  color: var(--ink);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  background: transparent;
+  width: 150px;
+  text-align: center;
+  font-weight: normal;
+  text-transform: none;
+  font-size: 16px;
+  margin: 0 !important;
+}
+
+#file-label:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+#file-label::before {
+  content: attr(data-text);
+}

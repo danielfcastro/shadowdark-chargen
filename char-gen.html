@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shadowdark — Ficha de Personagem</title>
+    <link rel="stylesheet" href="./statics/css/default.css" />
+
+    <!-- Ajustes de layout e do rótulo de idioma -->
+  </head>
+  <body>
+    <div class="container" id="app">
+      <div class="no-print" id="topbar" style="margin-bottom: 12px">
+        <div class="row" style="margin-bottom: 12px">
+          <h1 id="title" class="title">Shadowdark — Ficha de Personagem</h1>
+          <div class="bar">
+            <button id="btn-quick" class="primary btn-quick">Gerar Personagem Rápido</button>
+            <button id="btn-roll" class="btn-roll">Rolar Atributos (3d6 na ordem)</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="bar" style="align-items: center">
+            <span class="tag" id="lang-label">Selecione o idioma</span>
+            <select id="lang-select">
+              <option value="pt">Português</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div class="bar right">
+            <button id="btn-pdf" class="ghost btn-pdf">Exportar PDF</button>
+            <button id="btn-save" class="ghost btn-save">Salvar JSON</button>
+            <label
+              class="no-print ghost"
+              id="file-label"
+              data-text="Carregar JSON"
+              style="margin: 0; align-self: center"
+            >
+              <input type="file" id="file-load" accept="application/json" class="no-print" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid cols-2" id="layout">
+        <!-- COL 1 -->
+        <div id="col-left-grid">
+          <div class="card" id="card-core">
+            <div class="row" id="row-name-level-align">
+              <div id="box-nome">
+                <label id="label-nome" for="nome">Nome</label>
+                <input type="text" id="nome" placeholder="Ex.: Kael, Mirra, Borin…" />
+              </div>
+              <div id="box-nivel">
+                <label id="label-nivel" for="nivel">Nível</label>
+                <input type="number" id="nivel" min="1" value="1" />
+              </div>
+              <div id="box-alignment">
+                <label id="label-alignment" for="alignment">alignment</label>
+                <select id="alignment">
+                  <option>Leal</option>
+                  <option>Neutro</option>
+                  <option>Caótico</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row" id="row-ancestry-class-deity">
+              <div id="box-race">
+                <label id="label-race" for="race">Ascendência</label>
+                <select id="race">
+                  <option>Humano</option>
+                  <option>Anão</option>
+                  <option>Elfo</option>
+                  <option>Halfling</option>
+                </select>
+              </div>
+              <div id="box-systemclass">
+                <label id="label-systemclass" for="systemclass">Classe</label>
+                <select id="systemclass">
+                  <option>Guerreiro</option>
+                  <option>Clérigo</option>
+                  <option>Ladrão</option>
+                  <option>Mago</option>
+                </select>
+              </div>
+              <div id="box-deity">
+                <label id="label-deity" for="deity">Deity</label>
+                <input type="text" id="deity" placeholder="Clérigos e afins" />
+              </div>
+            </div>
+
+            <h2 id="attributes">Atributos</h2>
+            <div class="grid cols-3" id="grid-attributes">
+              <div class="stat" id="stat-for">
+                <div>
+                  <label id="label-for" for="for">Força (FOR)</label>
+                  <input type="number" id="for" min="3" max="18" value="10" />
+                </div>
+                <div>
+                  <label id="label-for-mod">Mod</label>
+                  <div class="mod" id="for_mod">+0</div>
+                </div>
+              </div>
+              <div class="stat" id="stat-des">
+                <div>
+                  <label id="label-des" for="des">Destreza (DES)</label>
+                  <input type="number" id="des" min="3" max="18" value="10" />
+                </div>
+                <div>
+                  <label id="label-des-mod">Mod</label>
+                  <div class="mod" id="des_mod">+0</div>
+                </div>
+              </div>
+              <div class="stat" id="stat-con">
+                <div>
+                  <label id="label-con" for="con">Constituição (CON)</label>
+                  <input type="number" id="con" min="3" max="18" value="10" />
+                </div>
+                <div>
+                  <label id="label-con-mod">Mod</label>
+                  <div class="mod" id="con_mod">+0</div>
+                </div>
+              </div>
+              <div class="stat" id="stat-int">
+                <div>
+                  <label id="label-int" for="int">Inteligência (INT)</label>
+                  <input type="number" id="int" min="3" max="18" value="10" />
+                </div>
+                <div>
+                  <label id="label-int-mod">Mod</label>
+                  <div class="mod" id="int_mod">+0</div>
+                </div>
+              </div>
+              <div class="stat" id="stat-sab">
+                <div>
+                  <label id="label-sab" for="sab">Sabedoria (SAB)</label>
+                  <input type="number" id="sab" min="3" max="18" value="10" />
+                </div>
+                <div>
+                  <label id="label-sab-mod">Mod</label>
+                  <div class="mod" id="sab_mod">+0</div>
+                </div>
+              </div>
+              <div class="stat" id="stat-car">
+                <div>
+                  <label id="label-car" for="car">Carisma (CAR)</label>
+                  <input type="number" id="car" min="3" max="18" value="10" />
+                </div>
+                <div>
+                  <label id="label-car-mod">Mod</label>
+                  <div class="mod" id="car_mod">+0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row" id="row-recalc" style="margin-top: 8px">
+              <button id="btn-recalc" class="primary">Recalcular Modificadores</button>
+            </div>
+
+            <div class="hr" id="hr-kpis"></div>
+
+            <div class="kpi" id="kpi-strip">
+              <div class="box" id="kpi-pv">
+                <span class="muted" id="label-pv">Pontos de Vida (PV)</span>
+                <b id="pv_display">—</b>
+              </div>
+              <div class="box" id="kpi-ca">
+                <span class="muted" id="label-ca">Classe de Armadura (CA)</span>
+                <b id="ca_display">—</b>
+              </div>
+              <div class="box" id="kpi-ini">
+                <span class="muted" id="label-ini">Iniciativa</span>
+                <b id="ini_display">—</b>
+              </div>
+              <div class="box" id="kpi-atk">
+                <span class="muted" id="label-atk">Bônus de Ataque</span>
+                <b id="atk_display">+0</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="card-eq">
+            <h2 id="equipcombat">Equipamento & Combate</h2>
+            <div class="row" id="row-armor-shield-move">
+              <div id="box-armor">
+                <label id="label-armor" for="armor">Armadura</label>
+                <select id="armor">
+                  <option value="0">Sem armadura (CA Base 10)</option>
+                  <option value="11">Couro (CA Base 11)</option>
+                  <option value="13">Cota de malha (CA Base 13)</option>
+                  <option value="15">Placas (CA Base 15)</option>
+                </select>
+              </div>
+              <div id="box-shield">
+                <label id="label-shield" for="shield">Escudo</label>
+                <select id="shield">
+                  <option value="0">Sem escudo</option>
+                  <option value="2">Escudo(+2 CA)</option>
+                </select>
+              </div>
+              <div id="box-displacement">
+                <label id="label-displacement" for="displacement">Deslocamento</label>
+                <input type="text" id="displacement" placeholder="Ex.: 9 m (normal)" />
+              </div>
+            </div>
+            <div class="row" id="row-main-weapon">
+              <div id="box-mainweapon">
+                <label id="label-mainweapon" for="mainweapon">Arma Principal</label>
+                <input type="text" id="mainweapon" placeholder="Ex.: Espada longa (1d8)" />
+              </div>
+              <div id="box-mainweaponattack">
+                <label id="label-mainweaponattack" for="mainweaponattack">Ataque</label>
+                <input type="text" id="mainweaponattack" placeholder="Ex.: +3" />
+              </div>
+              <div id="box-mainweapondamage">
+                <label id="label-mainweapondamage" for="mainweapondamage">Dano</label>
+                <input type="text" id="mainweapondamage" placeholder="Ex.: 1d8+1" />
+              </div>
+            </div>
+            <div class="row" id="row-secondary-weapon">
+              <div id="box-secondaryweapon">
+                <label id="label-secondaryweapon" for="secondaryweapon">Arma Secundária</label>
+                <input type="text" id="secondaryweapon" />
+              </div>
+              <div id="box-secondaryweaponattack">
+                <label id="label-secondaryweaponattack" for="secondaryweaponattack">Ataque</label>
+                <input type="text" id="secondaryweaponattack" />
+              </div>
+              <div id="box-secondaryweapondamage">
+                <label id="label-secondaryweapondamage" for="secondaryweapondamage">Dano</label>
+                <input type="text" id="secondaryweapondamage" />
+              </div>
+            </div>
+            <label id="label-itensinventory" for="inventory">Itens & Inventário</label>
+            <textarea
+              id="inventory"
+              placeholder="Anote mochilas, tochas, cordas, kits, poções, etc."
+            ></textarea>
+            <div class="row" id="row-coins-load">
+              <div id="box-coins">
+                <label id="label-coins" for="coins">Moedas (PO/PP/PC)</label>
+                <input type="text" id="coins" placeholder="Ex.: 45 PO, 3 PP" />
+              </div>
+              <div id="box-load">
+                <label id="label-load" for="load">Carga/Encumbrance</label>
+                <input type="text" id="load" placeholder="Opcional" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="card-magic">
+            <h2 id="magias">Magias & Poderes</h2>
+            <div class="row" id="row-spaces">
+              <div id="box-spaces">
+                <label id="label-espacos" for="spaces">Espaços de Magia / Orações</label>
+                <input type="text" id="spaces" placeholder="Ex.: 1º círculo: 1" />
+              </div>
+            </div>
+            <label id="label-magias" for="spells">Magias Preparadas / Poderes de Classe</label>
+            <textarea
+              id="spells"
+              placeholder="Liste magias, milagres e talentos de classe."
+            ></textarea>
+          </div>
+
+          <div class="card" id="card-talents">
+            <h2 id="talentos-titulo">Talentos</h2>
+            <div class="row" id="row-talents">
+              <div id="box-talents">
+                <label id="label-talentos" for="talents">Espaços de Talentos</label>
+                <textarea
+                  type="text"
+                  id="talents"
+                  placeholder="Talentos de raça por exemplo"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL 2 -->
+        <div id="col-right-grid">
+          <div class="card" id="card-history">
+            <h2 id="historico-titulo">Histórico</h2>
+            <div id="box-background">
+              <label id="label-background" for="background">Background (p.26)</label>
+              <input type="text" id="background" placeholder="Role para sortear um passado" />
+              <button id="btn-bg-roll" class="no-print">Sortear Background</button>
+            </div>
+            <div id="box-age">
+              <label id="label-idade" for="age">Idade</label>
+              <input type="text" id="age" />
+            </div>
+            <div id="box-traces">
+              <label id="label-tracos" for="traces">Traços, Ideais, Vínculos & Defeitos</label>
+              <textarea id="traces" placeholder="Escreva a personalidade do personagem."></textarea>
+            </div>
+            <div id="box-appearance">
+              <label id="label-aparencia" for="appearance">Aparência, Marcas, Segredos</label>
+              <textarea
+                id="appearance"
+                placeholder="Cicatrizes, tatuagens, hábitos, segredos."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="card" id="card-adventure">
+            <h2 id="adventurenotes">Anotações de Aventura</h2>
+            <textarea id="notes" placeholder="Missões, rumores, mapas, facções…"></textarea>
+          </div>
+
+          <div class="card good" id="card-tips">
+            <h2 id="quicktips">Dicas Rápidas</h2>
+            <ul id="dicas-list" style="margin: 0 0 0 16px; padding: 0 0 0 6px">
+              <li id="dica1">
+                Atributos: role 3d6 para cada (FOR, DES, CON, INT, SAB, CAR) na ordem.
+              </li>
+              <li id="dica2">
+                Modificadores: 1-3(−4), 4–5(−3), 6–7(−2), 8-9()-1, 10-11(0), 12–13(+1), 14-15(+2),
+                16–17(+3), 18+(+4).
+              </li>
+              <li id="dica3">PV 1º nível: dado de vida da classe + mod CON (mín. 1).</li>
+              <li id="dica4">CA: base da armadura + escudo + mod DES (a critério da mesa).</li>
+              <li id="dica5">Iniciativa: geralmente mod DES.</li>
+            </ul>
+          </div>
+
+          <div class="card danger no-print" id="card-backup">
+            <h2 id="backrestore">Backup & Restauração</h2>
+            <p id="backup-text">
+              Use <b>Salvar JSON</b> para baixar um arquivo com a ficha. Depois, carregue pelo
+              seletor de arquivo para restaurar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function updateFileLabel() {
+        const fileLabel = document.getElementById('file-label');
+        const currentLang = localStorage.getItem('sd_lang') || 'pt';
+        fileLabel.setAttribute('data-text', currentLang === 'pt' ? 'Carregar JSON' : 'Load JSON');
+      }
+
+      document.getElementById('lang-select').addEventListener('change', updateFileLabel);
+
+      // ===== Utilidades =====
+      function between(number, start, end) {
+        return number >= start && number <= end;
+      }
+
+      const $ = (sel) => document.querySelector(sel);
+      //const $$ = (sel)=>Array.from(document.querySelectorAll(sel));
+      const el = {
+        nome: $('#nome'),
+        nivel: $('#nivel'),
+        alignment: $('#alignment'),
+        attributes: $('#attributes'),
+        equipcombat: $('#equipcombat'),
+        race: $('#race'),
+        background: $('#background'),
+        systemclass: $('#systemclass'),
+        deity: $('#deity'),
+        for: $('#for'),
+        des: $('#des'),
+        con: $('#con'),
+        int: $('#int'),
+        sab: $('#sab'),
+        car: $('#car'),
+        for_mod: $('#for_mod'),
+        des_mod: $('#des_mod'),
+        con_mod: $('#con_mod'),
+        int_mod: $('#int_mod'),
+        sab_mod: $('#sab_mod'),
+        car_mod: $('#car_mod'),
+        pv_display: $('#pv_display'),
+        ca_display: $('#ca_display'),
+        ini_display: $('#ini_display'),
+        atk_display: $('#atk_display'),
+        armor: $('#armor'),
+        shield: $('#shield'),
+        displacement: $('#displacement'),
+        mainweapon: $('#mainweapon'),
+        mainweaponattack: $('#mainweaponattack'),
+        mainweapondamage: $('#mainweapondamage'),
+        secondaryweapon: $('#secondaryweapon'),
+        secondaryweaponattack: $('#secondaryweaponattack'),
+        secondaryweapondamage: $('#secondaryweapondamage'),
+        inventory: $('#inventory'),
+        coins: $('#coins'),
+        load: $('#load'),
+        spaces: $('#spaces'),
+        skills: $('#skills'),
+        spells: $('#spells'),
+        origin: $('#origin'),
+        age: $('#age'),
+        traces: $('#traces'),
+        appearance: $('#appearance'),
+        notes: $('#notes'),
+        talents: $('#talents'),
+        quicktips: $('#quicktips'),
+        backrestore: $('#backrestore'),
+        adventurenotes: $('#adventurenotes'),
+        hisotry: $('#hisotry'),
+      };
+
+      const i18n = {
+        pt: {
+          title: 'Shadowdark — Ficha de Personagem',
+          nome: 'Nome',
+          nivel: 'Nível',
+          alignment: 'Alinhamento',
+          attributes: 'Atributos',
+          equipcombat: 'Equipamento & Combate',
+          armor: 'Armadura',
+          shield: 'Escudo',
+          deslocamento: 'Deslocamento',
+          armaprincipal: 'Arma Principal',
+          ataqueprincipal: 'Ataque',
+          danoprincipal: 'Dano',
+          armasecundaria: 'Arma Secundária',
+          itensinventário: 'Itens & Inventário',
+          moedas: 'Moedas (PO/PP/PC)',
+          carga: 'Carga/Encumbrance',
+          magia: 'Magias & Poderes',
+          espacosdemagia: 'Espaços de Magia / Orações',
+          espacosdemagiaplaceholder: 'Ex.: 1º círculo: 1',
+          talentos: 'Talentos',
+          espacodetalentos: 'Espaços de Talentos',
+          talentosplaceholder: 'Talentos de raça por exemplo',
+          magiaspreparadas: 'Magias Preparadas / Poderes de Classe',
+          magiaspreparadasplaceholder: 'Liste magias, milagres e talentos de classe.',
+          historico: 'Histórico',
+          background: 'Antecedentes (p.26)',
+          idade: 'Idade',
+          tracos: 'Traços, Ideais, Vínculos & Defeitos',
+          tracosplaceholder: 'Escreva a personalidade do personagem.',
+          aparencia: 'Aparência, Marcas, Segredos',
+          aparenciaplaceholder: 'Cicatrizes, tatuagens, hábitos, segredos.',
+          anotacoesdeaventura: 'Anotações de Aventura',
+          anotacoesdeaventuraplaceholder: 'Missões, rumores, mapas, facções…',
+          dicasrapidas: 'Dicas Rápidas',
+          backuperestauracao: 'Backup & Restauração',
+          ataquesecundario: 'Ataque',
+          danosecundaro: 'Dano',
+          alignments: ['Leal', 'Neutro', 'Caótico'],
+          race: 'Ascendência',
+          races: ['Humano', 'Anão', 'Elfo', 'Halfling'],
+          systemclass: 'Classe',
+          systemclasses: ['Guerreiro', 'Clérigo', 'Ladrão', 'Mago'],
+          deity: 'Divindade',
+          btnQuick: 'Gerar Personagem Rápido',
+          btnRoll: 'Rolar Atributos (3d6 na ordem)',
+          btnPDF: 'Exportar PDF',
+          btnSave: 'Salvar JSON',
+          btnBgRoll: 'Sortear Background',
+          forca: 'Força (FOR)',
+          destreza: 'Destreza (DES)',
+          constituicao: 'Constituição (CON)',
+          inteligencia: 'Inteligência (INT)',
+          sabedoria: 'Sabedoria (SAB)',
+          carisma: 'Carisma (CAR)',
+          mod: 'Mod',
+          btnRecalc: 'Recalcular Modificadores',
+          pv: 'PV',
+          ca: 'CA',
+          ini: 'Iniciativa',
+          atk: 'Bônus de Ataque',
+          eqcombate: 'Equipamento & Combate',
+          armadura: 'Armadura',
+          armaduras: [
+            'Sem armadura (CA Base 10)',
+            'Couro (CA Base 11)',
+            'Cota de malha (CA Base 13)',
+            'Placas (CA Base 15)',
+          ],
+          escudo: 'Escudo',
+          escudos: ['Sem escudo', 'Escudo(+2 CA)'],
+          deslocamento_ph: 'Ex.: 9 m (normal)',
+          arma_principal: 'Arma Principal',
+          arma_principal_ph: 'Ex.: Espada longa (1d8)',
+          ataque: 'Ataque',
+          ataque_ph: 'Ex.: +3',
+          dano: 'Dano',
+          dano_ph: 'Ex.: 1d8+1',
+          arma_secundaria: 'Arma Secundária',
+          itens: 'Itens & Inventário',
+          itens_ph: 'Anote mochilas, tochas, cordas, kits, poções, etc.',
+          moedas_ph: 'Ex.: 45 PO, 3 PP',
+          carga_ph: 'Opcional',
+          deity_ph: 'Clérigos e afins',
+        },
+        en: {
+          title: 'Shadowdark — Character Sheet',
+          nome: 'Name',
+          nivel: 'Level',
+          alignment: 'Alignment',
+          attributes: 'Attributes',
+          equipcombat: 'Equipment & Combat',
+          alignments: ['Lawful', 'Neutral', 'Chaotic'],
+          race: 'Ancestry',
+          races: ['Human', 'Dwarf', 'Elf', 'Halfling'],
+          systemclass: 'Class',
+          systemclasses: ['Fighter', 'Cleric', 'Thief', 'Wizard'],
+          deity: 'Deity',
+          btnQuick: 'Quick Generate',
+          btnRoll: 'Roll Attributes (3d6 in order)',
+          btnPDF: 'Export PDF',
+          btnSave: 'Save JSON',
+          btnBgRoll: 'Roll Background',
+          forca: 'Strength (STR)',
+          destreza: 'Dexterity (DEX)',
+          constituicao: 'Constitution (CON)',
+          inteligencia: 'Intelligence (INT)',
+          sabedoria: 'Wisdom (WIS)',
+          carisma: 'Charisma (CHA)',
+          mod: 'Mod',
+          btnRecalc: 'Recalculate Modifiers',
+          pv: 'HP',
+          ca: 'AC',
+          ini: 'Initiative',
+          atk: 'Attack Bonus',
+          eqcombate: 'Equipment & Combat',
+          armadura: 'Armor',
+          armaduras: [
+            'No armor (Base AC 10)',
+            'Leather (Base AC 11)',
+            'Chainmail (Base AC 13)',
+            'Plate (Base AC 15)',
+          ],
+          escudo: 'Shield',
+          escudos: ['No shield', 'Shield (+2 AC)'],
+          deslocamento: 'Movement',
+          deslocamento_ph: 'e.g.: 30 ft (normal)',
+          arma_principal: 'Main Weapon',
+          arma_principal_ph: 'e.g.: Longsword (1d8)',
+          ataque: 'Attack',
+          ataque_ph: 'e.g.: +3',
+          dano: 'Damage',
+          dano_ph: 'e.g.: 1d8+1',
+          arma_secundaria: 'Secondary Weapon',
+          itens: 'Items & Inventory',
+          itens_ph: 'Note backpacks, torches, ropes, kits, potions, etc.',
+          moedas: 'Coins (GP/PP/CP)',
+          moedas_ph: 'e.g.: 45 GP, 3 PP',
+          carga: 'Encumbrance',
+          carga_ph: 'Optional',
+          deity_ph: 'Clerics and similar',
+          magia: 'Spells & Powers',
+          espacosdemagia: 'Spell Slots / Prayers',
+          espacosdemagiaplaceholder: 'e.g.: 1st circle: 1',
+          magiaspreparadas: 'Prepared Spells / Class Powers',
+          magiaspreparadasplaceholder: 'List spells, miracles, and class talents.',
+          talentos: 'Talents',
+          espacodetalentos: 'Talent Slots',
+          talentosplaceholder: 'e.g.: Racial talents',
+          historico: 'History',
+          background: 'Background (p.26)',
+          idade: 'Age',
+          tracos: 'Traits, Ideals, Bonds & Flaws',
+          tracosplaceholder: 'Describe the character’s personality.',
+          aparencia: 'Appearance, Marks, Secrets',
+          aparenciaplaceholder: 'Scars, tattoos, habits, secrets.',
+          anotacoesdeaventura: 'Adventure Notes',
+          anotacoesdeaventuraplaceholder: 'Quests, rumors, maps, factions…',
+          dicasrapidas: 'Quick Tips',
+          backuperestauracao: 'Backup & Restore',
+        },
+      };
+
+      let currentLang = localStorage.getItem('sd_lang') || 'pt';
+      function setLanguage(lang) {
+        const prevLang = currentLang;
+        currentLang = lang;
+        localStorage.setItem('sd_lang', lang);
+        const t = i18n[lang];
+
+        // Top bar
+        document.getElementById('title').textContent = t.title;
+        document.getElementById('btn-quick').textContent = t.btnQuick;
+        document.getElementById('btn-roll').textContent = t.btnRoll;
+        document.getElementById('btn-pdf').textContent = t.btnPDF;
+        document.getElementById('btn-save').textContent = t.btnSave;
+        document.getElementById('btn-bg-roll').textContent = t.btnBgRoll;
+
+        // Labels principais
+        [
+          ['label-nome', t.nome],
+          ['label-nivel', t.nivel],
+          ['label-alignment', t.alignment],
+          ['label-race', t.race],
+          ['label-systemclass', t.systemclass],
+          ['label-deity', t.deity],
+        ].forEach(([id, txt]) => {
+          const lbl = document.getElementById(id);
+          if (lbl) lbl.textContent = txt;
+        });
+
+        // Atributos
+        [
+          ['label-for', t.forca],
+          ['label-for-mod', t.mod],
+          ['label-des', t.destreza],
+          ['label-des-mod', t.mod],
+          ['label-con', t.constituicao],
+          ['label-con-mod', t.mod],
+          ['label-int', t.inteligencia],
+          ['label-int-mod', t.mod],
+          ['label-sab', t.sabedoria],
+          ['label-sab-mod', t.mod],
+          ['label-car', t.carisma],
+          ['label-car-mod', t.mod],
+        ].forEach(([id, txt]) => {
+          const lbl = document.getElementById(id);
+          if (lbl) lbl.textContent = txt;
+        });
+
+        // Botão recalcular
+        const btnRecalc = document.getElementById('btn-recalc');
+        if (btnRecalc) btnRecalc.textContent = t.btnRecalc;
+
+        // KPIs
+        [
+          ['label-pv', t.pv],
+          ['label-ca', t.ca],
+          ['label-ini', t.ini],
+          ['label-atk', t.atk],
+        ].forEach(([id, txt]) => {
+          const lbl = document.getElementById(id);
+          if (lbl) lbl.textContent = txt;
+        });
+
+        // Títulos de seção
+        const h2Equip = document.getElementById('equipcombat');
+        if (h2Equip) h2Equip.textContent = t.equipcombat;
+
+        const h2Magias = document.getElementById('magias');
+        if (h2Magias) h2Magias.textContent = t.magia;
+
+        const h2Talentos = document.getElementById('talentos-titulo');
+        if (h2Talentos) h2Talentos.textContent = t.talentos;
+
+        const h2Historico = document.getElementById('historico-titulo');
+        if (h2Historico) h2Historico.textContent = t.historico;
+
+        const h2Notas = document.getElementById('adventurenotes');
+        if (h2Notas) h2Notas.textContent = t.anotacoesdeaventura;
+
+        const h2Dicas = document.getElementById('quicktips');
+        if (h2Dicas) h2Dicas.textContent = t.dicasrapidas;
+
+        const h2Backup = document.getElementById('backrestore');
+        if (h2Backup) h2Backup.textContent = t.backuperestauracao;
+
+        // Labels de Equipamento & Combate
+        const eqLabels = [
+          ['armor', t.armadura],
+          ['shield', t.escudo],
+          ['displacement', t.deslocamento],
+          ['mainweapon', t.arma_principal],
+          ['mainweaponattack', t.ataque],
+          ['mainweapondamage', t.dano],
+          ['secondaryweapon', t.arma_secundaria],
+          ['secondaryweaponattack', t.ataque],
+          ['secondaryweapondamage', t.dano],
+          ['inventory', t.itens],
+          ['coins', t.moedas],
+          ['load', t.carga],
+        ];
+        eqLabels.forEach(([id, txt]) => {
+          const lbl = document.querySelector(`label[for='${id}']`);
+          if (lbl) lbl.textContent = txt;
+        });
+
+        // Labels do bloco Histórico
+        const lblBg = document.getElementById('label-background');
+        if (lblBg) lblBg.textContent = lang === 'pt' ? i18n.pt.background : i18n.en.background;
+        const lblAge = document.getElementById('label-idade');
+        if (lblAge) lblAge.textContent = lang === 'pt' ? i18n.pt.idade : i18n.en.idade;
+        const lblTracos = document.getElementById('label-tracos');
+        if (lblTracos) lblTracos.textContent = lang === 'pt' ? i18n.pt.tracos : i18n.en.tracos;
+        const lblAparencia = document.getElementById('label-aparencia');
+        if (lblAparencia)
+          lblAparencia.textContent = lang === 'pt' ? i18n.pt.aparencia : i18n.en.aparencia;
+
+        // Labels de Magias & Poderes
+        const lblSpaces = document.getElementById('label-espacos');
+        if (lblSpaces) lblSpaces.textContent = t.espacosdemagia;
+        const lblSpells = document.getElementById('label-magias');
+        if (lblSpells) lblSpells.textContent = t.magiaspreparadas;
+
+        // Label de Talentos
+        const lblTal = document.getElementById('label-talentos');
+        if (lblTal) lblTal.textContent = t.espacodetalentos;
+
+        // Placeholders principais
+        if (el.nome)
+          el.nome.placeholder =
+            lang === 'pt' ? 'Ex.: Kael, Mirra, Borin…' : 'e.g.: Kael, Mirra, Borin…';
+        if (el.deity) el.deity.placeholder = t.deity_ph;
+
+        // Placeholders de Equipamento & Combate
+        if (el.displacement) el.displacement.placeholder = t.deslocamento_ph;
+        if (el.mainweapon) el.mainweapon.placeholder = t.arma_principal_ph;
+        if (el.mainweaponattack) el.mainweaponattack.placeholder = t.ataque_ph;
+        if (el.mainweapondamage) el.mainweapondamage.placeholder = t.dano_ph;
+        if (el.inventory) el.inventory.placeholder = t.itens_ph;
+        if (el.coins) el.coins.placeholder = t.moedas_ph;
+        if (el.load) el.load.placeholder = t.carga_ph;
+
+        // Placeholders de Magias & Poderes
+        if (el.spaces) el.spaces.placeholder = t.espacosdemagiaplaceholder;
+        if (el.spells) el.spells.placeholder = t.magiaspreparadasplaceholder;
+
+        // Placeholder de Talentos
+        if (el.talents) el.talents.placeholder = t.talentosplaceholder;
+
+        // Background placeholder
+        if (el.background)
+          el.background.placeholder =
+            lang === 'pt' ? 'Role para sortear um passado' : 'Roll for a background';
+
+        // Placeholders de Histórico / Notas
+        if (el.traces) el.traces.placeholder = t.tracosplaceholder;
+        if (el.appearance) el.appearance.placeholder = t.aparenciaplaceholder;
+        if (el.notes) el.notes.placeholder = t.anotacoesdeaventuraplaceholder;
+
+        // Opções do select Armor/Shield
+        if (el.armor) {
+          const armorVals = [0, 11, 13, 15];
+          el.armor.innerHTML = t.armaduras
+            .map((x, i) => `<option value='${armorVals[i]}'>${x}</option>`)
+            .join('');
+        }
+        if (el.shield) {
+          const shieldVals = [0, 2];
+          el.shield.innerHTML = t.escudos
+            .map((x, i) => `<option value='${shieldVals[i]}'>${x}</option>`)
+            .join('');
+        }
+
+        // alignment/race/systemclass (preserva índice anterior)
+        if (el.alignment) {
+          const prev = el.alignment.value;
+          const prevIdx = (i18n[prevLang].alignments || []).indexOf(prev);
+          el.alignment.innerHTML = t.alignments.map((x) => `<option>${x}</option>`).join('');
+          el.alignment.value = t.alignments[prevIdx >= 0 ? prevIdx : 0];
+        }
+        if (el.race) {
+          const prev = el.race.value;
+          const prevIdx = (i18n[prevLang].races || []).indexOf(prev);
+          el.race.innerHTML = t.races.map((x) => `<option>${x}</option>`).join('');
+          el.race.value = t.races[prevIdx >= 0 ? prevIdx : 0];
+        }
+        if (el.systemclass) {
+          const prev = el.systemclass.value;
+          const prevIdx = (i18n[prevLang].systemclasses || []).indexOf(prev);
+          el.systemclass.innerHTML = t.systemclasses.map((x) => `<option>${x}</option>`).join('');
+          el.systemclass.value = t.systemclasses[prevIdx >= 0 ? prevIdx : 0];
+        }
+
+        // Dicas Rápidas — textos
+        const tipsPT = [
+          'Atributos: role 3d6 para cada (FOR, DES, CON, INT, SAB, CAR) na ordem.',
+          'Modificadores: 1–3(−4), 4–5(−3), 6–7(−2), 8–9(−1), 10–11(0), 12–13(+1), 14–15(+2), 16–17(+3), 18(+4).',
+          'PV 1º nível: dado de vida da classe + mod CON (mín. 1).',
+          'CA: base da armadura + escudo + mod DES (a critério da mesa).',
+          'Iniciativa: geralmente mod DES.',
+        ];
+        const tipsEN = [
+          'Attributes: roll 3d6 in order for STR, DEX, CON, INT, WIS, CHA.',
+          'Modifiers: 1–3(−4), 4–5(−3), 6–7(−2), 8–9(−1), 10–11(0), 12–13(+1), 14–15(+2), 16–17(+3), 18(+4).',
+          'Level 1 HP: class hit die + CON mod (min 1).',
+          'AC: armor base + shield + DEX mod (table’s call).',
+          'Initiative: usually DEX mod.',
+        ];
+        const tips = lang === 'pt' ? tipsPT : tipsEN;
+        const dica1 = document.getElementById('dica1');
+        const dica2 = document.getElementById('dica2');
+        const dica3 = document.getElementById('dica3');
+        const dica4 = document.getElementById('dica4');
+        const dica5 = document.getElementById('dica5');
+        if (dica1) dica1.textContent = tips[0];
+        if (dica2) dica2.textContent = tips[1];
+        if (dica3) dica3.textContent = tips[2];
+        if (dica4) dica4.textContent = tips[3];
+        if (dica5) dica5.textContent = tips[4];
+
+        // Parágrafo de Backup
+        const backupP = document.getElementById('backup-text');
+        if (backupP) {
+          backupP.innerHTML =
+            lang === 'pt'
+              ? 'Use <b>Salvar JSON</b> para baixar um arquivo com a ficha. Depois, carregue pelo seletor de arquivo para restaurar.'
+              : 'Use <b>Save JSON</b> to download a file with the sheet. Then load it via the file picker to restore.';
+        }
+      }
+
+      document.getElementById('lang-select').addEventListener('change', function (e) {
+        setLanguage(e.target.value);
+      });
+      setLanguage(currentLang);
+
+      // ===== Backgrounds (p.26) =====
+      const DEFAULT_BACKGROUNDS = [
+        'Acólito',
+        'Artesão',
+        'Criminoso',
+        'Camponês',
+        'Caçador',
+        'Marujo',
+        'Mercenário',
+        'Nobre decadente',
+        'Erudito',
+        'Curandeiro',
+        'Saltimbanco',
+        'Soldado',
+        'Trabalhador',
+        'Urchin (Orfão)',
+      ];
+
+      // Sistema de gerenciamento de backgrounds
+      const backgroundSystem = {
+        load() {
+          const conf = localStorage.getItem('sd_backgrounds');
+          try {
+            return conf ? JSON.parse(conf) : DEFAULT_BACKGROUNDS.slice();
+          } catch (e) {
+            console.error(e);
+            return DEFAULT_BACKGROUNDS.slice();
+          }
+        },
+
+        save(list) {
+          localStorage.setItem('sd_backgrounds', JSON.stringify(list));
+        },
+
+        roll() {
+          const list = this.load();
+          if (!list.length) return '';
+          const pick = list[Math.floor(Math.random() * list.length)];
+          return pick;
+        },
+
+        // Adiciona um novo background à lista
+        add(background) {
+          const list = this.load();
+          if (!list.includes(background)) {
+            list.push(background);
+            this.save(list);
+          }
+        },
+      };
+
+      function rollBackground() {
+        const pick = backgroundSystem.roll();
+        if (pick) {
+          el.background.value = pick;
+          console.log('Background sorteado:', pick);
+
+          // Se for um background novo, adiciona à lista
+          if (el.background.value && !DEFAULT_BACKGROUNDS.includes(el.background.value)) {
+            backgroundSystem.add(el.background.value);
+          }
+        }
+      }
+
+      // Salva o background quando for alterado manualmente
+      el.background.addEventListener('change', function () {
+        if (this.value && !DEFAULT_BACKGROUNDS.includes(this.value)) {
+          backgroundSystem.add(this.value);
+        }
+      });
+
+      document.getElementById('btn-bg-roll').addEventListener('click', rollBackground);
+
+      function roll(d) {
+        return Math.floor(Math.random() * d) + 1;
+      }
+      function roll3d6() {
+        return roll(6) + roll(6) + roll(6);
+      }
+
+      function modFrom(score) {
+        if (score < 4) return -4;
+        else if (between(score, 4, 5)) return -3;
+        else if (between(score, 6, 7)) return -2;
+        else if (between(score, 8, 9)) return -1;
+        else if (between(score, 10, 11)) return 0;
+        else if (between(score, 12, 13)) return 1;
+        else if (between(score, 14, 15)) return 2;
+        else if (between(score, 16, 17)) return 3;
+        else return 4;
+      }
+      const fmtMod = (n) => (n >= 0 ? '+' + n : '' + n);
+
+      const systemclasses = {
+        Guerreiro: {
+          hitDie: 8,
+          atk: 1,
+          armor: ['Couro', 'Cota de malha', 'Placas'],
+          weapons: 'todas',
+          prime: 'FOR',
+        },
+        Clérigo: {
+          hitDie: 6,
+          atk: 0,
+          armor: ['Couro', 'Cota de malha'],
+          weapons: 'simples',
+          prime: 'SAB',
+        },
+        Ladrão: { hitDie: 4, atk: 0, armor: ['Couro'], weapons: 'leves', prime: 'DES' },
+        Mago: { hitDie: 4, atk: 0, armor: [], weapons: 'leves', prime: 'INT' },
+      };
+
+      // ===== Cálculos =====
+      function updateMods() {
+        [
+          ['for', 'for_mod'],
+          ['des', 'des_mod'],
+          ['con', 'con_mod'],
+          ['int', 'int_mod'],
+          ['sab', 'sab_mod'],
+          ['car', 'car_mod'],
+        ].forEach(([s, m]) => {
+          const val = parseInt(el[s].value || 0, 10);
+          const mod = modFrom(val);
+          el[m].textContent = fmtMod(mod);
+        });
+      }
+
+      function calcPV() {
+        const cls =
+          systemclasses[el.systemclass.value] || systemclasses[Object.keys(systemclasses)[0]];
+        const conMod = modFrom(parseInt(el.con.value, 10));
+        const base = Math.max(1, cls.hitDie + conMod);
+        el.pv_display.textContent = base;
+      }
+
+      function calcCA() {
+        const base = parseInt(el.armor.value, 10) || 10;
+        const escudo = parseInt(el.shield.value, 10) || 0;
+        const des = modFrom(parseInt(el.des.value, 10));
+        const total = base + escudo + Math.max(des, 0);
+        el.ca_display.textContent = total;
+      }
+
+      function calcIni() {
+        const des = modFrom(parseInt(el.des.value, 10));
+        el.ini_display.textContent = fmtMod(des);
+      }
+
+      function calcAtk() {
+        const cls =
+          systemclasses[el.systemclass.value] || systemclasses[Object.keys(systemclasses)[0]];
+        const base = cls.atk;
+        const mod = modFrom(parseInt(el.for.value, 10));
+        el.atk_display.textContent = fmtMod(base + mod);
+      }
+
+      function recalc() {
+        updateMods();
+        calcPV();
+        calcCA();
+        calcIni();
+        calcAtk();
+      }
+
+      // ===== Geração =====
+      function rollAllStats() {
+        el.for.value = roll3d6();
+        el.des.value = roll3d6();
+        el.con.value = roll3d6();
+        el.int.value = roll3d6();
+        el.sab.value = roll3d6();
+        el.car.value = roll3d6();
+        recalc();
+      }
+
+      function startingGold() {
+        return roll3d6() * 10;
+      }
+
+      function giveStarterKit() {
+        const c = el.systemclass.value;
+        let inv = [];
+        if (c === 'Guerreiro') {
+          el.armor.value = 13; // malha
+          el.shield.value = 2;
+          el.mainweapon.value = 'Espada longa (1d8)';
+          el.mainweaponattack.value = el.atk_display.textContent;
+          el.mainweapondamage.value = '1d8' + fmtMod(modFrom(parseInt(el.for.value, 10)));
+          inv = [
+            'Mochila',
+            'Tochas (6)',
+            'Corda 15 m',
+            'Rações (3 dias)',
+            'Kit de manutenção de armas',
+          ];
+        } else if (c === 'Clérigo') {
+          el.armor.value = 13; // malha
+          el.shield.value = 2;
+          el.mainweapon.value = 'Maça (1d6)';
+          el.mainweaponattack.value = el.atk_display.textContent;
+          el.mainweapondamage.value = '1d6' + fmtMod(modFrom(parseInt(el.for.value, 10)));
+          inv = [
+            'Símbolo sagrado',
+            'Mochila',
+            'Tochas (6)',
+            'Rações (3 dias)',
+            'Água benta (1 frasco)',
+          ];
+          el.spaces.value = '1º círculo: 1';
+        } else if (c === 'Ladrão') {
+          el.armor.value = 11; // couro
+          el.shield.value = 0;
+          el.mainweapon.value = 'Adaga (1d4)';
+          el.mainweaponattack.value = fmtMod(modFrom(parseInt(el.des.value, 10)));
+          el.mainweapondamage.value = '1d4' + fmtMod(modFrom(parseInt(el.des.value, 10)));
+          inv = ['Ferramentas de ladrão', 'Capa escura', 'Giz', 'Espelho de aço', 'Tochas (6)'];
+        } else if (c === 'Mago') {
+          el.armor.value = 0;
+          el.shield.value = 0;
+          el.mainweapon.value = 'Bordão (1d6)';
+          el.mainweaponattack.value = fmtMod(modFrom(parseInt(el.for.value, 10)));
+          el.mainweapondamage.value = '1d6';
+          inv = ['Livro de magias', 'Tinta & pena', 'Vela (10)', 'Pó de giz', 'Mochila'];
+          el.spaces.value = '1º círculo: 1';
+        }
+        el.coins.value = startingGold() + ' PO';
+        el.inventory.value = inv.join('\n');
+        calcCA();
+      }
+
+      function quickGenerate() {
+        const names = [
+          'Kael',
+          'Mirra',
+          'Borin',
+          'Lysa',
+          'Dorian',
+          'Nara',
+          'Teren',
+          'Elira',
+          'Garruk',
+          'Ysolda',
+        ];
+        el.nome.value = names[Math.floor(Math.random() * names.length)];
+        el.background.value = ['Humano', 'Anão', 'Elfo', 'Halfling'][Math.floor(Math.random() * 4)];
+        el.systemclass.value = Object.keys(systemclasses)[Math.floor(Math.random() * 4)];
+        el.alignment.value = ['Leal', 'Neutro', 'Caótico'][Math.floor(Math.random() * 3)];
+        rollAllStats();
+        giveStarterKit();
+        recalc();
+      }
+
+      // ===== Persistência =====
+      function collect() {
+        const data = {};
+        Object.keys(el).forEach((k) => {
+          if (el[k]) {
+            // Se for um campo de texto/textarea, use value
+            if (el[k].value !== undefined) {
+              data[k] = el[k].value;
+            }
+            // Se for um elemento de display, use textContent
+            else if (el[k].textContent !== undefined) {
+              data[k] = el[k].textContent;
+            }
+          }
+        });
+        // Garantindo que os displays sejam salvos corretamente
+        data.pv_display = el.pv_display.textContent;
+        data.ca_display = el.ca_display.textContent;
+        data.ini_display = el.ini_display.textContent;
+        data.atk_display = el.atk_display.textContent;
+        return data;
+      }
+      function apply(data) {
+        // Mapeia os campos do JSON para os IDs dos elementos
+        if (data.nome) el.nome.value = data.nome;
+        if (data.nivel) el.nivel.value = data.nivel;
+        if (data.alignment) el.alignment.value = data.alignment;
+        if (data.race) el.race.value = data.race;
+        if (data.systemclass) el.systemclass.value = data.systemclass;
+        if (data.deity) el.deity.value = data.deity;
+
+        // Atributos
+        if (data.for) el.for.value = data.for;
+        if (data.des) el.des.value = data.des;
+        if (data.con) el.con.value = data.con;
+        if (data.int) el.int.value = data.int;
+        if (data.sab) el.sab.value = data.sab;
+        if (data.car) el.car.value = data.car;
+
+        // Equipamento
+        if (data.armor) el.armor.value = data.armor;
+        if (data.shield) el.shield.value = data.shield;
+        if (data.displacement) el.displacement.value = data.displacement;
+        if (data.mainweapon) el.mainweapon.value = data.mainweapon;
+        if (data.mainweaponattack) el.mainweaponattack.value = data.mainweaponattack;
+        if (data.mainweapondamage) el.mainweapondamage.value = data.mainweapondamage;
+        if (data.secondaryweapon) el.secondaryweapon.value = data.secondaryweapon;
+        if (data.secondaryweaponattack) el.secondaryweaponattack.value = data.secondaryweaponattack;
+        if (data.secondaryweapondamage) el.secondaryweapondamage.value = data.secondaryweapondamage;
+
+        // Outros campos
+        if (data.inventory) el.inventory.value = data.inventory;
+        if (data.coins) el.coins.value = data.coins;
+        if (data.load) el.load.value = data.load;
+        if (data.spaces) el.spaces.value = data.spaces;
+        if (data.spells) el.spells.value = data.spells;
+        if (data.background) {
+          el.background.value = data.background;
+          // Adiciona à lista de backgrounds se for novo
+          if (!DEFAULT_BACKGROUNDS.includes(data.background)) {
+            backgroundSystem.add(data.background);
+          }
+        }
+        if (data.age) el.age.value = data.age;
+        if (data.traces) el.traces.value = data.traces;
+        if (data.appearance) el.appearance.value = data.appearance;
+        if (data.notes) el.notes.value = data.notes;
+        if (data.talents) el.talents.value = data.talents;
+
+        // Recalcula modificadores
+        recalc();
+      }
+
+      // ===== Eventos =====
+      ['for', 'des', 'con', 'int', 'sab', 'car', 'systemclass', 'armor', 'shield', 'nivel'].forEach(
+        (id) => {
+          el[id].addEventListener('input', () => {
+            recalc();
+          });
+        }
+      );
+
+      document.getElementById('btn-roll').addEventListener('click', () => {
+        rollAllStats();
+      });
+      document.getElementById('btn-quick').addEventListener('click', () => {
+        quickGenerate();
+      });
+      document.getElementById('btn-pdf').addEventListener('click', () => {
+        window.print();
+      });
+      document.getElementById('btn-save').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(collect(), null, 2)], {
+          type: 'application/json',
+        });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `ficha-${(el.nome.value || 'personagem').toLowerCase().replace(/\s+/g, '-')}.json`;
+        a.click();
+      });
+      document.getElementById('file-load').addEventListener('change', (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+
+        // Verifica se é um arquivo JSON válido
+        if (!file.name.toLowerCase().endsWith('.json')) {
+          alert('Por favor, selecione um arquivo .json válido');
+          return;
+        }
+
+        const fr = new FileReader();
+        fr.onload = () => {
+          try {
+            const data = JSON.parse(fr.result);
+            // Verifica se tem as propriedades básicas esperadas
+            if (!data.nome && !data.classe && !data.nivel) {
+              throw new Error('Formato de ficha inválido');
+            }
+            apply(data);
+            alert('Ficha carregada com sucesso!');
+          } catch (e) {
+            alert('Erro ao carregar arquivo: ' + e.message);
+            console.error('Erro ao carregar ficha:', e);
+          }
+        };
+        fr.onerror = () => {
+          alert('Erro ao ler o arquivo. Verifique se ele não está corrompido.');
+        };
+        fr.readAsText(file);
+      });
+      document.getElementById('btn-recalc').addEventListener('click', function () {
+        recalc();
+      });
+
+      // Inicial
+      recalc();
+      updateFileLabel();
+    </script>
+  </body>
+</html>
